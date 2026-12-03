@@ -1,80 +1,38 @@
-# 
+# Sistema de Leilões - LeiloesTDSat
 
-# \# Sistema de Leilões - LeiloesTDSat
+## Sobre o projeto
 
-# 
+Sistema informatizado para uma casa de leilões, desenvolvido como atividade acadêmica do curso Técnico em Desenvolvimento de Sistemas do Senac.
 
-# \## Sobre o projeto
+## Tecnologias utilizadas
 
-# 
+- Java
+- Java Swing
+- MySQL
+- JDBC (MySQL Connector/J 8.0.21)
+- Apache NetBeans IDE
+- Git
+- GitHub
 
-# Sistema informatizado para uma casa de leilões, desenvolvido como atividade acadêmica do curso Técnico em Desenvolvimento de Sistemas do Senac.
+## Funcionalidades implementadas
 
-# 
+- Definição da tela principal de cadastro.
+- Cadastro de produtos no banco de dados.
+- Mensagens de sucesso e falha no cadastro.
+- Validação dos campos obrigatórios e do valor inteiro.
+- Listagem dos produtos cadastrados.
+- Tratamento de erros de conexão.
 
-# \## Tecnologias utilizadas
+## Configuração do banco de dados
 
-# 
+1. Criar o banco de dados `uc11`, se necessário, e importar o arquivo SQL fornecido com o projeto.
+2. Utilizar o MySQL em `localhost`, na porta `3306`.
+3. Nas variáveis de ambiente de usuário do Windows, criar `LEILOES_DB_PASSWORD` com a senha do usuário `root` do MySQL local.
+4. Fechar e reabrir o NetBeans após configurar a variável de ambiente.
+5. Abrir o projeto e executá-lo. A tela principal é `cadastroVIEW`.
 
-# \- Java
+A senha do banco de dados não é armazenada no código-fonte por motivos de segurança.
 
-# \- Java Swing
+## Status do projeto
 
-# \- MySQL
-
-# \- JDBC (MySQL Connector/J 8.0.21)
-
-# \- Apache NetBeans IDE
-
-# \- Git
-
-# \- GitHub
-
-# 
-
-# \## Funcionalidades implementadas
-
-# 
-
-# \- Definição da tela principal de cadastro.
-
-# \- Cadastro de produtos no banco de dados.
-
-# \- Mensagens de sucesso e falha no cadastro.
-
-# \- Validação dos campos de preenchimento.
-
-# \- Listagem dos produtos cadastrados.
-
-# \- Tratamento de erros de conexão.
-
-# 
-
-# \## Configuração do banco de dados
-
-# 
-
-# 1\. Importar o arquivo SQL do banco de dados uc11.
-
-# 2\. Utilizar o MySQL na porta 3306.
-
-# 3\. Configurar a variável de ambiente LEILOES\_DB\_PASSWORD com a senha do usuário root do MySQL.
-
-# 4\. Reiniciar o NetBeans após configurar a variável.
-
-# 5\. Abrir e executar o projeto.
-
-# 
-
-# A senha do banco de dados não é armazenada no código-fonte por motivos de segurança.
-
-# 
-
-# \## Status do projeto
-
-# 
-
-# Em desenvolvimento - Atividade 2 concluída.
-
-# 
-
+Em desenvolvimento - Atividade 2 concluída.
