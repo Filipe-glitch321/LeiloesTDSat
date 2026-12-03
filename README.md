@@ -1,21 +1,80 @@
-# Sistema de Leilões - LeiloesTDSat
+# 
 
-## Sobre o projeto
+# \# Sistema de Leilões - LeiloesTDSat
 
-Este projeto consiste em um sistema informatizado para uma casa de leilões, desenvolvido como atividade acadêmica do curso Técnico em Desenvolvimento de Sistemas do Senac.
+# 
 
-O sistema tem como objetivo auxiliar no cadastro, na consulta e no gerenciamento dos produtos de uma casa de leilões.
+# \## Sobre o projeto
 
-## Tecnologias utilizadas
+# 
 
-- Java
-- Java Swing
-- MySQL
-- JDBC (MySQL Connector/J)
-- Apache NetBeans IDE
-- Git
-- GitHub
+# Sistema informatizado para uma casa de leilões, desenvolvido como atividade acadêmica do curso Técnico em Desenvolvimento de Sistemas do Senac.
 
-## Status do projeto
+# 
 
-Em desenvolvimento.
+# \## Tecnologias utilizadas
+
+# 
+
+# \- Java
+
+# \- Java Swing
+
+# \- MySQL
+
+# \- JDBC (MySQL Connector/J 8.0.21)
+
+# \- Apache NetBeans IDE
+
+# \- Git
+
+# \- GitHub
+
+# 
+
+# \## Funcionalidades implementadas
+
+# 
+
+# \- Definição da tela principal de cadastro.
+
+# \- Cadastro de produtos no banco de dados.
+
+# \- Mensagens de sucesso e falha no cadastro.
+
+# \- Validação dos campos de preenchimento.
+
+# \- Listagem dos produtos cadastrados.
+
+# \- Tratamento de erros de conexão.
+
+# 
+
+# \## Configuração do banco de dados
+
+# 
+
+# 1\. Importar o arquivo SQL do banco de dados uc11.
+
+# 2\. Utilizar o MySQL na porta 3306.
+
+# 3\. Configurar a variável de ambiente LEILOES\_DB\_PASSWORD com a senha do usuário root do MySQL.
+
+# 4\. Reiniciar o NetBeans após configurar a variável.
+
+# 5\. Abrir e executar o projeto.
+
+# 
+
+# A senha do banco de dados não é armazenada no código-fonte por motivos de segurança.
+
+# 
+
+# \## Status do projeto
+
+# 
+
+# Em desenvolvimento - Atividade 2 concluída.
+
+# 
+
