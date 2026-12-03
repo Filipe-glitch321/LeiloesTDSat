@@ -25,7 +25,7 @@ public class conectaDAO {
             String senha = System.getenv("LEILOES_DB_PASSWORD");
 
 conn = DriverManager.getConnection(
-        "jdbc:mysql://localhost:3306/uc11",
+        "jdbc:mysql://localhost:3306/uc11?serverTimezone=America/Sao_Paulo",
         "root",
         senha
 );
