@@ -135,54 +135,65 @@ public class cadastroVIEW extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void cadastroNomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cadastroNomeActionPerformed
-        
-        
+
+
     }//GEN-LAST:event_cadastroNomeActionPerformed
 
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
+        String nome = cadastroNome.getText().trim();
+        String valor = cadastroValor.getText().trim();
+
+        if (nome.isEmpty() || valor.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this, "Preencha todos os campos!");
+            return;
+        }
+
+        if (!valor.matches("[0-9]+")) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this, "O campo Valor deve conter apenas números inteiros!");
+            cadastroValor.requestFocus();
+            return;
+        }
+
+        int valorNumerico;
+
         try {
-    ProdutosDTO produto = new ProdutosDTO();
+            valorNumerico = Integer.parseInt(valor);
+        } catch (NumberFormatException erro) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this, "Valor fora do limite permitido!");
+            return;
+        }
 
-    String nome = cadastroNome.getText().trim();
-    String valor = cadastroValor.getText().trim();
+        if (valorNumerico <= 0) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this, "O valor deve ser maior que zero!");
+            return;
+        }
 
-    if (nome.isEmpty() || valor.isEmpty()) {
-        javax.swing.JOptionPane.showMessageDialog(
-                this, "Preencha todos os campos!");
-        return;
-    }
+        ProdutosDTO produto = new ProdutosDTO();
 
-    produto.setNome(nome);
-    produto.setValor(Integer.parseInt(valor));
-    produto.setStatus("A Venda");
+        produto.setNome(nome);
+        produto.setValor(valorNumerico);
+        produto.setStatus("A Venda");
 
-    ProdutosDAO produtodao = new ProdutosDAO();
+        ProdutosDAO produtodao = new ProdutosDAO();
 
-    if (produtodao.cadastrarProduto(produto)) {
+        if (produtodao.cadastrarProduto(produto)) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this, "Produto cadastrado com sucesso!");
 
-        javax.swing.JOptionPane.showMessageDialog(
-                this, "Produto cadastrado com sucesso!");
-
-        cadastroNome.setText("");
-        cadastroValor.setText("");
-
-    } else {
-
-        javax.swing.JOptionPane.showMessageDialog(
-                this, "Não foi possível cadastrar o produto!");
-
-    }
-
-} catch (NumberFormatException erro) {
-
-    javax.swing.JOptionPane.showMessageDialog(
-            this, "Informe um valor inteiro válido!");
-
-}
+            cadastroNome.setText("");
+            cadastroValor.setText("");
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this, "Não foi possível cadastrar o produto!");
+        }
     }//GEN-LAST:event_btnCadastrarActionPerformed
 
     private void btnProdutosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProdutosActionPerformed
-        listagemVIEW listagem = new listagemVIEW(); 
+        listagemVIEW listagem = new listagemVIEW();
         listagem.setVisible(true);
     }//GEN-LAST:event_btnProdutosActionPerformed
 
