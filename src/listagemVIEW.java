@@ -6,7 +6,6 @@ import javax.swing.table.DefaultTableModel;
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-
 /**
  *
  * @author Adm
@@ -136,17 +135,58 @@ public class listagemVIEW extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnVenderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVenderActionPerformed
-        String id = id_produto_venda.getText();
-        
+        String id = id_produto_venda.getText().trim();
+
+        if (id.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this, "Informe o ID do produto!");
+            return;
+        }
+
+        if (!id.matches("[0-9]+")) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this, "O ID deve conter apenas números inteiros!");
+            id_produto_venda.requestFocus();
+            return;
+        }
+
+        int idNumerico;
+
+        try {
+            idNumerico = Integer.parseInt(id);
+        } catch (NumberFormatException erro) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this, "ID fora do limite permitido!");
+            return;
+        }
+
+        if (idNumerico <= 0) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this, "O ID deve ser maior que zero!");
+            return;
+        }
+
         ProdutosDAO produtosdao = new ProdutosDAO();
-        
-        //produtosdao.venderProduto(Integer.parseInt(id));
-        listarProdutos();
+
+        if (produtosdao.venderProduto(idNumerico)) {
+
+            javax.swing.JOptionPane.showMessageDialog(
+                    this, "Produto vendido com sucesso!");
+
+            id_produto_venda.setText("");
+            listarProdutos();
+
+        } else {
+
+            javax.swing.JOptionPane.showMessageDialog(
+                    this, "Não foi possível vender o produto. "
+                    + "Verifique o ID, o status e a conexão com o banco!");
+        }
     }//GEN-LAST:event_btnVenderActionPerformed
 
     private void btnVendasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVendasActionPerformed
-        //vendasVIEW vendas = new vendasVIEW(); 
-        //vendas.setVisible(true);
+     vendasVIEW vendas = new vendasVIEW();
+    vendas.setVisible(true);
     }//GEN-LAST:event_btnVendasActionPerformed
 
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
@@ -201,16 +241,16 @@ public class listagemVIEW extends javax.swing.JFrame {
     private javax.swing.JTable listaProdutos;
     // End of variables declaration//GEN-END:variables
 
-    private void listarProdutos(){
+    private void listarProdutos() {
         try {
             ProdutosDAO produtosdao = new ProdutosDAO();
-            
+
             DefaultTableModel model = (DefaultTableModel) listaProdutos.getModel();
             model.setNumRows(0);
-            
+
             ArrayList<ProdutosDTO> listagem = produtosdao.listarProdutos();
-            
-            for(int i = 0; i < listagem.size(); i++){
+
+            for (int i = 0; i < listagem.size(); i++) {
                 model.addRow(new Object[]{
                     listagem.get(i).getId(),
                     listagem.get(i).getNome(),
@@ -219,9 +259,9 @@ public class listagemVIEW extends javax.swing.JFrame {
                 });
             }
         } catch (Exception e) {
-    javax.swing.JOptionPane.showMessageDialog(
-            this, "Erro ao exibir produtos: " + e.getMessage());
-}
-    
+            javax.swing.JOptionPane.showMessageDialog(
+                    this, "Erro ao exibir produtos: " + e.getMessage());
+        }
+
     }
 }
